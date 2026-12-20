@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anniversary date night</title>
+<meta name="claude:search" content="A romantic anniversary date invitation that asks Will you go on a date with me, with a Yes button and a shy No button that runs away. Saying yes reveals the date, time and a countdown to the evening. It looks like a candlelit card with two clinking glasses on a deep wine background. Also known as a date proposal, love note or anniversary card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0c1d;--deep:#24060f;--blush:#f7c9d4;--ink:#fff4f6;--soft:#e9b3c1;--hot:#ff5a6e;--glow:#ffd9a8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#5b1430 0%,var(--bg) 55%,var(--deep) 100%);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px));min-height:100%}
+main{width:100%;max-width:460px;position:relative;z-index:2}
+.card{background:linear-gradient(180deg,#4a1026,#2c0813);border:1px solid #ffffff1f;border-radius:28px;padding:28px 24px 30px;text-align:center;box-shadow:0 30px 80px #0008,inset 0 1px 0 #ffffff14}
+svg.scene{width:100%;height:auto;display:block;margin:-4px auto 6px;max-height:42vh}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
+h1{font:600 clamp(34px,8.5vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 12px;color:var(--ink)}
+p.note{margin:0 auto 22px;max-width:34ch;color:var(--blush);font-size:16.5px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:56px;position:relative}
+button{font:700 17px "DM Sans",system-ui,sans-serif;border:0;border-radius:999px;min-height:52px;padding:0 30px;cursor:pointer;transition:transform .2s ease,background .2s}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+#yes{background:var(--hot);color:#fff;box-shadow:0 10px 26px #ff5a6e66}
+#yes:hover{transform:scale(1.05)}
+#no{background:transparent;color:var(--blush);border:1.5px solid #f7c9d466}
+#no.loose{position:fixed;z-index:5;transition:left .25s ease,top .25s ease}
+.hint{font-size:14px;color:var(--soft);margin:14px 0 0;min-height:1.5em}
+#after{display:none}
+.yes #ask{display:none}.yes #after{display:block}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 18px}
+.details div{background:#ffffff0d;border-radius:16px;padding:12px 8px}
+.details b{display:block;font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.details span{font-size:13px;color:var(--soft)}
+.count{display:flex;justify-content:center;gap:16px;margin:4px 0 16px}
+.count div{min-width:54px}
+.count b{display:block;font:600 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--glow)}
+.count span{font-size:13px;color:var(--soft)}
+.sign{font:italic 500 22px "Cormorant Garamond",Georgia,serif;color:var(--blush);margin:8px 0 0}
+#again{background:transparent;color:var(--soft);font-weight:500;font-size:14px;min-height:44px;padding:0 16px;margin-top:8px;text-decoration:underline}
+.heart{position:fixed;top:-40px;pointer-events:none;z-index:1;animation:fall linear forwards;color:var(--hot)}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg);opacity:.2}}
+.flame{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.92,1.08)}}
+@media(prefers-reduced-motion:reduce){.flame,.heart{animation:none}.heart{display:none}button,#no.loose{transition:none}}
+@media(max-width:380px){.details b{font-size:20px}.card{padding:22px 16px 24px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="card">
+<svg class="scene" viewBox="0 0 400 260" aria-hidden="true">
+<defs>
+<linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2183d"/><stop offset="1" stop-color="#6d0b24"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff33"/><stop offset="1" stop-color="#ffffff0a"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#ffd9a8" stroke-opacity=".35" fill="none"><path d="M0 30 Q100 70 200 34 T400 30" stroke-width="1.2"/></g>
+<g fill="#ffd9a8">
+<circle cx="40" cy="40" r="3.5" opacity=".9"/><circle cx="90" cy="52" r="3.5" opacity=".7"/><circle cx="145" cy="46" r="3.5" opacity=".9"/><circle cx="200" cy="34" r="3.5" opacity=".8"/><circle cx="255" cy="44" r="3.5" opacity=".9"/><circle cx="310" cy="50" r="3.5" opacity=".7"/><circle cx="362" cy="38" r="3.5" opacity=".9"/>
+</g>
+<ellipse cx="200" cy="236" rx="170" ry="14" fill="#00000055"/>
+<circle cx="200" cy="150" r="110" fill="url(#halo)"/>
+<g transform="translate(200 236)">
+<rect x="-9" y="-62" width="18" height="62" rx="3" fill="#fbe6ea"/>
+<rect x="2" y="-62" width="7" height="62" rx="2" fill="#e8c2cb"/>
+<path d="M0 -62 v-7" stroke="#2a0a12" stroke-width="2"/>
+<path class="flame" d="M0 -92 C10 -80 8 -72 0 -68 C-8 -72 -10 -80 0 -92Z" fill="#ffd9a8"/>
+<path class="flame" d="M0 -84 C5 -78 4 -73 0 -71 C-4 -73 -5 -78 0 -84Z" fill="#fff6e8"/>
+</g>
+<g transform="translate(150 236) rotate(-12)">
+<path d="M-26 -150 Q-28 -112 0 -100 Q28 -112 26 -150Z" fill="url(#glass)" stroke="#ffffff66" stroke-width="1.5"/>
+<path d="M-24 -128 Q-24 -108 0 -102 Q24 -108 24 -128Z" fill="url(#wine)"/>
+<path d="M-20 -146 q-3 20 2 34" stroke="#ffffff55" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="-2" y="-100" width="4" height="88" fill="#ffffff55"/>
+<ellipse cx="0" cy="-10" rx="22" ry="5" fill="#ffffff44"/>
+</g>
+<g transform="translate(250 236) rotate(12)">
+<path d="M-26 -150 Q-28 -112 0 -100 Q28 -112 26 -150Z" fill="url(#glass)" stroke="#ffffff66" stroke-width="1.5"/>
+<path d="M-24 -128 Q-24 -108 0 -102 Q24 -108 24 -128Z" fill="url(#wine)"/>
+<path d="M-20 -146 q-3 20 2 34" stroke="#ffffff55" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="-2" y="-100" width="4" height="88" fill="#ffffff55"/>
+<ellipse cx="0" cy="-10" rx="22" ry="5" fill="#ffffff44"/>
+</g>
+<g fill="#ff5a6e"><path d="M200 70 c-6 -10 -22 -6 -18 7 c3 8 18 16 18 16 s15 -8 18 -16 c4 -13 -12 -17 -18 -7z"/></g>
+<g fill="#ffd9a8"><path d="M176 92 l3 -7 l3 7 l-3 7z" opacity=".8"/><path d="M222 96 l2.5 -6 l2.5 6 l-2.5 6z" opacity=".8"/></g>
+</svg>
+
+<div id="ask">
+<p class="kicker">Happy anniversary, Jam</p>
+<h1>Will you go on a date with me?</h1>
+<p class="note">Another year of loving you, and I would still choose you every single day. Let me take you out tomorrow night.</p>
+<div class="btns">
+<button id="yes" type="button">Yes</button>
+<button id="no" type="button">No</button>
+</div>
+<p class="hint" id="hint"></p>
+</div>
+
+<div id="after" aria-live="polite">
+<p class="kicker">Jam said yes</p>
+<h1>It's a date.</h1>
+<div class="details">
+<div><b>Mon</b><span>December 21</span></div>
+<div><b>8:00</b><span>p.m. sharp</span></div>
+<div><b>Secret</b><span>destination</span></div>
+</div>
+<div class="count" id="count"></div>
+<p class="note">Wear something that makes you feel beautiful. Where we are going is a secret, and you will find out when we get there. All you have to do is be ready, and I will take care of the rest.</p>
+<p class="sign">Forever yours</p>
+<button id="again" type="button">See the question again</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const card=document.getElementById('card');
+const yes=document.getElementById('yes');
+const no=document.getElementById('no');
+const hint=document.getElementById('hint');
+const count=document.getElementById('count');
+const again=document.getElementById('again');
+const target=new Date(2026,11,21,20,0,0);
+const lines=['Are you sure?','Think again, beautiful','The Yes button is right there','Wrong button, my love','Nice try','You know you want to'];
+let tries=0,timer=null;
+const hot=window.claude?.hot;
+
+function save(){hot?.snapshot(()=>({said:card.classList.contains('yes')}))}
+
+function tick(){
+  const ms=target-new Date();
+  if(ms<=0){count.innerHTML='<div><b>Tonight</b><span>is date night</span></div>';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  count.innerHTML=[[d,'days'],[h,'hours'],[m,'min'],[s,'sec']].map(([v,l])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('');
+}
+
+function hearts(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<36;i++){
+    const el=document.createElement('div');
+    el.className='heart';el.textContent='\u2665';
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(14+Math.random()*24)+'px';
+    el.style.opacity=.5+Math.random()*.5;
+    el.style.animationDuration=(3+Math.random()*3)+'s';
+    el.style.animationDelay=(Math.random()*1.2)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7000);
+  }
+}
+
+function sayYes(fx){
+  card.classList.add('yes');
+  no.classList.remove('loose');no.style.left=no.style.top='';
+  tick();clearInterval(timer);timer=setInterval(tick,1000);
+  if(fx)hearts();
+  try{localStorage.setItem('dateYes','1')}catch(e){}
+  save();
+}
+
+function dodge(e){
+  if(e)e.preventDefault();
+  tries++;
+  hint.textContent=lines[(tries-1)%lines.length];
+  yes.style.transform='scale('+Math.min(1+tries*.08,1.5)+')';
+  const r=no.getBoundingClientRect();
+  no.classList.add('loose');
+  const pad=16,w=innerWidth-r.width-pad,h=innerHeight-r.height-pad;
+  no.style.left=Math.max(pad,Math.random()*w)+'px';
+  no.style.top=Math.max(pad,Math.random()*h)+'px';
+}
+
+yes.addEventListener('click',()=>sayYes(true));
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
+no.addEventListener('pointerdown',dodge);
+no.addEventListener('click',dodge);
+again.addEventListener('click',()=>{
+  card.classList.remove('yes');clearInterval(timer);tries=0;hint.textContent='';yes.style.transform='';
+  try{localStorage.removeItem('dateYes')}catch(e){}
+  save();
+});
+
+function start(d){
+  let said=d&&d.said;
+  if(said===undefined){try{said=localStorage.getItem('dateYes')==='1'}catch(e){}}
+  if(said)sayYes(false);
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
