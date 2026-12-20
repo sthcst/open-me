@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anniversary date night</title>
-<meta name="claude:search" content="A romantic anniversary date invitation that asks Will you go on a date with me, with a Yes button and a shy No button that runs away. Saying yes asks whether to have the date tomorrow night or after Christmas, then shows the plan, a countdown and a button to copy the answer. It looks like a candlelit card with two clinking glasses on a deep wine background, with text that fades in line by line and softly glowing lights. Also known as a date proposal, love note or anniversary card.">
+<meta name="claude:search" content="A romantic anniversary date invitation that asks Will you go on a date with me, with a Yes button and a shy No button that runs away. She first plays three tiny games, catching falling hearts, a sweet quiz and a scratch card, to unlock the question. Saying yes asks whether to have the date tomorrow night or after Christmas, then shows the plan, a countdown and a button to copy the answer. It looks like a candlelit card with two clinking glasses on a deep wine background, with text that fades in line by line and softly glowing lights. Also known as a date proposal, love note or anniversary card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,6 +31,30 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 .step{display:none}
 .card[data-s=ask] #ask,.card[data-s=choose] #choose,.card[data-s=after] #after{display:block}
 .card:not([data-c=here]) .here,.card:not([data-c=later]) .later{display:none}
+.card[data-s=intro] #intro,.card[data-s=g1] #g1,.card[data-s=g2] #g2,.card[data-s=g3] #g3{display:block}
+.card[data-s^=g] svg.scene{max-height:20vh}
+.dots{display:flex;justify-content:center;gap:8px;margin:0 0 10px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#ffffff26}
+.dots i.on{background:var(--hot)}
+.cta{background:var(--hot);color:#fff;box-shadow:0 10px 26px #ff5a6e66}
+.cta:hover{transform:scale(1.04)}
+.field{position:relative;height:250px;border-radius:20px;background:radial-gradient(80% 70% at 50% 30%,#ff5a6e1f,#00000026);border:1px solid #ffffff1a;overflow:hidden;margin:0 0 14px;touch-action:manipulation}
+.fh{position:absolute;top:-50px;width:48px;height:48px;padding:0;min-height:0;background:none;border-radius:50%;font-size:34px;line-height:48px;color:var(--hot);animation:drop 3.4s linear forwards}
+.fh.got{animation:pop .35s ease-out forwards;pointer-events:none}
+@keyframes drop{to{transform:translateY(310px)}}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+.score{font:700 20px "DM Sans",sans-serif;color:var(--glow);margin:0 0 6px}
+.qa{display:grid;gap:10px;margin:0 0 10px}
+.qa button{width:100%;background:#ffffff0d;color:var(--ink);border:1.5px solid #ffffff22;font-weight:500}
+.qa button:hover{border-color:var(--hot)}
+.qa button.pick{background:var(--hot);border-color:var(--hot);color:#fff}
+.q{font:600 26px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.react{min-height:1.6em;color:var(--glow);margin:0 0 10px}
+.scratch{position:relative;height:170px;border-radius:20px;overflow:hidden;margin:0 0 14px;background:linear-gradient(160deg,#5b1430,#2c0813);border:1px solid #ffffff22;display:grid;place-items:center;padding:16px}
+.scratch p{margin:0;font:600 28px/1.15 "Cormorant Garamond",Georgia,serif}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+.next{display:none}
+.show-next .next{display:inline-flex;align-items:center}
 .opts{display:grid;gap:12px;margin:0 0 8px}
 .opt{display:block;width:100%;text-align:left;border-radius:20px;padding:16px 18px;background:#ffffff0d;color:var(--ink);border:1.5px solid #ffffff22}
 .opt:hover{border-color:var(--hot);background:#ff5a6e1a}
@@ -69,13 +93,13 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 @keyframes fall{to{transform:translateY(110vh) rotate(260deg);opacity:.2}}
 .flame{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scale(1,1)}to{transform:scale(.92,1.08)}}
-@media(prefers-reduced-motion:reduce){.card,.r,.sway,.tw,.beat,.halo,.flame,#yes{animation:none}.r{opacity:1}.heart{display:none}button,#no.loose{transition:none}}
+@media(prefers-reduced-motion:reduce){.fh{animation:none;top:auto}.card,.r,.sway,.tw,.beat,.halo,.flame,#yes{animation:none}.r{opacity:1}.heart{display:none}button,#no.loose{transition:none}}
 @media(max-width:380px){.details b{font-size:20px}.card{padding:22px 16px 24px}}
 </style>
 </head>
 <body>
 <main>
-<section class="card" id="card" data-s="ask">
+<section class="card" id="card" data-s="intro">
 <svg class="scene" viewBox="0 0 400 260" aria-hidden="true">
 <defs>
 <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2183d"/><stop offset="1" stop-color="#6d0b24"/></linearGradient>
@@ -113,6 +137,39 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 <g fill="#ffd9a8"><path d="M176 92 l3 -7 l3 7 l-3 7z" opacity=".8"/><path d="M222 96 l2.5 -6 l2.5 6 l-2.5 6z" opacity=".8"/></g>
 </svg>
 
+
+<div class="step" id="intro">
+<p class="kicker r">Happy anniversary, Jam</p>
+<h1 class="r">I made you something.</h1>
+<p class="note"><span class="r">Win three tiny games and you unlock a very important question. </span><span class="r">Don't worry, they are easy. You always win with me.</span></p>
+<button class="cta r" id="go" type="button">Let's play</button>
+</div>
+
+<div class="step" id="g1">
+<div class="dots r"><i class="on"></i><i></i><i></i></div>
+<h1 class="r">Catch my heart</h1>
+<p class="score r" id="score">0 of 5</p>
+<div class="field r" id="field" aria-label="Tap the falling hearts"></div>
+<p class="react" id="r1"></p>
+<button class="cta next" id="n1" type="button">Next game</button>
+</div>
+
+<div class="step" id="g2">
+<div class="dots r"><i class="on"></i><i class="on"></i><i></i></div>
+<h1 class="r">A tiny quiz</h1>
+<p class="q r" id="q"></p>
+<div class="qa r" id="qa"></div>
+<p class="react" id="r2"></p>
+<button class="cta next" id="n2" type="button">Next question</button>
+</div>
+
+<div class="step" id="g3">
+<div class="dots r"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<h1 class="r">Scratch to reveal</h1>
+<div class="scratch r"><p>I have a question for you&hellip;</p><canvas id="sc" aria-label="Scratch card"></canvas></div>
+<p class="react" id="r3">Use your finger to scratch the card</p>
+<button class="cta next" id="n3" type="button">Open the question</button>
+</div>
 
 <div class="step" id="ask">
 <p class="kicker r">Happy anniversary, Jam</p>
@@ -176,7 +233,7 @@ let tries=0,timer=null;
 const hot=window.claude?.hot;
 
 function save(){
-  const st={s:card.dataset.s,c:card.dataset.c||''};
+  const st={s:card.dataset.s,c:card.dataset.c||'',caught,qi,scratched};
   hot?.snapshot(()=>st);
   try{localStorage.setItem('dateState',JSON.stringify(st))}catch(e){}
 }
@@ -196,7 +253,11 @@ function show(s){
   clearInterval(timer);
   if(s==='after'&&card.dataset.c==='here'){tick();timer=setInterval(tick,1000)}
   copied.textContent='';answer.style.display='none';
+  clearInterval(spawn);
   reveal();save();
+  if(s==='g1')startG1();
+  if(s==='g2')drawQ();
+  if(s==='g3')startG3();
 }
 
 function tick(){
@@ -233,6 +294,89 @@ function dodge(e){
   no.style.top=Math.max(pad,Math.random()*h)+'px';
 }
 
+
+const field=$('field'),score=$('score');
+let caught=0,spawn=null;
+function heart1(){
+  const b=document.createElement('button');
+  b.type='button';b.className='fh';b.textContent='\u2665';b.setAttribute('aria-label','Heart');
+  b.style.left=(6+Math.random()*78)+'%';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.style.top=(10+Math.random()*60)+'%';
+  b.addEventListener('pointerdown',e=>{
+    e.preventDefault();if(b.classList.contains('got')||caught>=5)return;
+    b.classList.add('got');caught++;score.textContent=caught+' of 5';
+    if(caught>=5){clearInterval(spawn);$('r1').textContent='You caught it. You always do.';$('g1').classList.add('show-next')}
+    setTimeout(()=>b.remove(),400);
+  });
+  b.addEventListener('animationend',()=>{if(!b.classList.contains('got'))b.remove()});
+  field.appendChild(b);
+  setTimeout(()=>{if(b.isConnected&&!b.classList.contains('got'))b.remove()},3600);
+}
+function startG1(){
+  clearInterval(spawn);field.innerHTML='';
+  if(caught>=5){$('g1').classList.add('show-next');return}
+  heart1();spawn=setInterval(heart1,650);
+}
+
+const quiz=[
+  ['Who loves you the most?',['Me','Me, obviously','Still me, always'],'Correct. It was a trick question.'],
+  ['What is my favorite thing about you?',['Your smile','Your laugh','Everything'],'All right answers. I checked.'],
+  ['How many more years would I choose you?',['One more','A hundred','Forever'],'Forever, and then some.']
+];
+let qi=0;
+function drawQ(){
+  const [q,opts]=quiz[qi];
+  $('q').textContent=q;
+  $('qa').innerHTML=opts.map(o=>'<button type="button">'+o+'</button>').join('');
+  $('r2').textContent='';$('g2').classList.remove('show-next');
+  $('n2').textContent=qi<quiz.length-1?'Next question':'Last game';
+}
+$('qa').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $('qa').querySelectorAll('button').forEach(x=>x.classList.toggle('pick',x===b));
+  $('r2').textContent=quiz[qi][2];$('g2').classList.add('show-next');
+});
+
+const sc=$('sc');let ctx=null,scratched=false,moves=0;
+function startG3(){
+  if(scratched){sc.style.opacity=0;$('g3').classList.add('show-next');return}
+  requestAnimationFrame(()=>{
+    const r=sc.getBoundingClientRect(),d=devicePixelRatio||1;
+    if(!r.width)return;
+    sc.width=r.width*d;sc.height=r.height*d;sc.style.opacity=1;
+    ctx=sc.getContext('2d');ctx.scale(d,d);
+    const g=ctx.createLinearGradient(0,0,r.width,r.height);
+    g.addColorStop(0,'#ffd9a8');g.addColorStop(1,'#f7a8b8');
+    ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+    ctx.fillStyle='#5b1430';ctx.font='600 22px "DM Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('\u2665  Scratch here  \u2665',r.width/2,r.height/2);
+    ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=38;
+  });
+}
+function done3(){scratched=true;sc.style.opacity=0;$('r3').textContent='There it is.';$('g3').classList.add('show-next')}
+let last=null;
+sc.addEventListener('pointerdown',e=>{if(!ctx||scratched)return;sc.setPointerCapture(e.pointerId);const r=sc.getBoundingClientRect();last=[e.clientX-r.left,e.clientY-r.top];ctx.beginPath();ctx.arc(last[0],last[1],19,0,7);ctx.fill()});
+sc.addEventListener('pointermove',e=>{
+  if(!last||!ctx||scratched)return;
+  const r=sc.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];
+  ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();last=p;
+  if(++moves%12===0){
+    const data=ctx.getImageData(0,0,sc.width,sc.height).data;let clear=0,n=0;
+    for(let i=3;i<data.length;i+=160){n++;if(data[i]===0)clear++}
+    if(clear/n>.45)done3();
+  }
+});
+const up=()=>{last=null};
+sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+sc.addEventListener('dblclick',done3);
+sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')done3()});
+sc.tabIndex=0;
+
+$('go').addEventListener('click',()=>show('g1'));
+$('n1').addEventListener('click',()=>{qi=0;drawQ();show('g2')});
+$('n2').addEventListener('click',()=>{if(qi<quiz.length-1){qi++;drawQ();reveal()}else show('g3')});
+$('n3').addEventListener('click',()=>show('ask'));
+
 function pick(c){card.dataset.c=c;show('after');hearts()}
 
 yes.addEventListener('click',()=>{hearts();show('choose')});
@@ -252,7 +396,7 @@ $('copy').addEventListener('click',async()=>{
 function start(d){
   let st=d&&d.s?d:null;
   if(!st){try{st=JSON.parse(localStorage.getItem('dateState')||'null')}catch(e){}}
-  if(st&&st.s&&$(st.s)){if(st.c)card.dataset.c=st.c;if(st.s==='after'&&!st.c)st.s='choose';show(st.s)}
+  if(st&&st.s&&$(st.s)){caught=st.caught|0;qi=Math.min(st.qi|0,quiz.length-1);scratched=!!st.scratched;if(st.c)card.dataset.c=st.c;if(st.s==='after'&&!st.c)st.s='choose';show(st.s)}
   else reveal();
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
